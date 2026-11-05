@@ -13,6 +13,59 @@
             scroll-behavior: smooth;
         }
 
+        /* Ambient Animated Mesh Background */
+        .ambient-mesh {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.35;
+            border-radius: 50%;
+            animation: floatBlob 16s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 450px;
+            height: 450px;
+            background: #059669;
+            top: 5%;
+            left: -10%;
+            animation-duration: 18s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #d97706;
+            top: 40%;
+            right: -10%;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: #10b981;
+            bottom: 5%;
+            left: 20%;
+            animation-duration: 20s;
+            animation-delay: -8s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, -40px) scale(1.1); }
+            100% { transform: translate(-40px, 60px) scale(0.95); }
+        }
+
+        /* Hero Background Dynamic Zoom & Pan */
         .hero-container {
             overflow: hidden;
             position: relative;
@@ -24,28 +77,88 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(rgba(6, 78, 59, 0.8), rgba(6, 78, 59, 0.8)), url('makkah.jpg');
+            background: radial-gradient(circle at 50% 35%, rgba(6, 95, 70, 0.72) 0%, rgba(2, 44, 34, 0.96) 100%), url('makkah.jpg');
             background-size: cover;
             background-position: center;
-            animation: zoomOut 20s infinite alternate;
+            animation: cinematicZoom 24s ease-in-out infinite alternate;
             z-index: -1;
         }
 
-        @keyframes zoomOut {
-            from {
-                transform: scale(1);
-            }
-
-            to {
-                transform: scale(1.1);
-            }
+        @keyframes cinematicZoom {
+            from { transform: scale(1) translateY(0); }
+            to { transform: scale(1.12) translateY(-1.5%); }
         }
 
         .glass-nav {
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
 
+        /* Moving Gradient Border Animation */
+        .animated-gradient-border {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            z-index: 1;
+        }
+
+        .animated-gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            background: linear-gradient(115deg, #059669, #fbbf24, #047857, #f59e0b);
+            background-size: 300% 300%;
+            animation: gradientBorder 8s ease infinite;
+            z-index: -1;
+            opacity: 0.65;
+            transition: opacity 0.3s ease;
+        }
+
+        .animated-gradient-border:hover::before {
+            opacity: 1;
+            animation-duration: 4s;
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 3D Perspective & Depth */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease, border-color 0.3s ease;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .card-3d:hover {
+            box-shadow: 0 25px 45px -12px rgba(6, 78, 59, 0.22), 0 0 30px rgba(234, 179, 8, 0.18);
+        }
+
+        .pop-3d-high { transform: translateZ(48px); }
+        .pop-3d-mid { transform: translateZ(28px); }
+        .pop-3d-low { transform: translateZ(16px); }
+
+        /* Floating Animation Elements */
+        .float-gentle {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* WhatsApp Pulse Button */
         .whatsapp-float {
             position: fixed;
             bottom: 30px;
@@ -55,22 +168,22 @@
             border-radius: 50px;
             padding: 12px 25px;
             z-index: 90;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
             display: flex;
             align-items: center;
             gap: 10px;
             font-weight: bold;
-            animation: pulse-animation 2s infinite;
+            animation: pulse-ring 2.5s infinite;
+            transition: transform 0.3s ease;
         }
 
-        @keyframes pulse-animation {
-            0% {
-                box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.5);
-            }
+        .whatsapp-float:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
 
-            100% {
-                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
-            }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.55); }
+            100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
         }
 
         .decorative-new {
@@ -87,12 +200,12 @@
             opacity: 0.9;
         }
 
-        /* AI Chat Widget Styles */
+        /* Chat Widget Styles */
         .chat-float {
             position: fixed;
             bottom: 30px;
             left: 30px;
-            background-color: #065f46;
+            background: linear-gradient(135deg, #065f46, #047857);
             color: #fff;
             border-radius: 50px;
             padding: 12px 22px;
@@ -107,8 +220,8 @@
         }
 
         .chat-float:hover {
-            transform: translateY(-3px);
-            background-color: #047857;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(6, 95, 70, 0.45);
         }
 
         .chat-window {
@@ -118,15 +231,21 @@
             left: 30px;
             width: 360px;
             max-width: calc(100vw - 60px);
-            height: 480px;
+            height: 490px;
             max-height: calc(100vh - 120px);
             background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
             flex-direction: column;
             z-index: 100;
             overflow: hidden;
             border: 1px solid rgba(6, 95, 70, 0.15);
+            animation: chatSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes chatSlideUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .chat-messages {
@@ -147,6 +266,12 @@
             line-height: 1.5;
             word-wrap: break-word;
             white-space: pre-wrap;
+            animation: messagePop 0.25s ease forwards;
+        }
+
+        @keyframes messagePop {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .message-assistant {
@@ -159,7 +284,7 @@
 
         .message-user {
             align-self: flex-end;
-            background: #065f46;
+            background: linear-gradient(135deg, #065f46, #047857);
             color: #ffffff;
             border-bottom-right-radius: 4px;
         }
@@ -205,20 +330,17 @@
     </style>
 </head>
 
-<body class="bg-white text-slate-900 font-sans">
+<body class="bg-slate-50 text-slate-900 font-sans selection:bg-emerald-800 selection:text-white relative">
 
     <!-- Top Announcement Banner -->
     <div class="bg-emerald-950 text-white text-xs border-b border-emerald-800/80 sticky top-0 z-[60]">
         <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-4">
             
-            <!-- Left Section with Badge & Marquee Mask -->
             <div class="flex items-center gap-3 flex-1 min-w-0 overflow-hidden">
-                <!-- Solid Static Badge (Never overlapped) -->
-                <div class="bg-yellow-500 text-emerald-950 text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider flex-shrink-0 z-10 shadow-sm">
+                <div class="bg-gradient-to-r from-yellow-400 to-amber-500 text-emerald-950 text-[9px] font-black uppercase px-2.5 py-1 rounded-full tracking-wider flex-shrink-0 z-10 shadow-sm animate-pulse">
                     Announcement
                 </div>
                 
-                <!-- Sliding Text Track Mask -->
                 <div class="overflow-hidden relative w-full flex items-center">
                     <div class="animate-marquee-smooth font-medium text-emerald-100 text-[11px] sm:text-xs">
                         ✨ <strong>Hajj 2027 Registration Open for Inquiries:</strong> Planning underway for May 2027 • Standard Package (30–35 Days) & Short Package (17–20 Days) • VIP Moallim, Zone 2 & Category A Services • Limited slots!
@@ -226,7 +348,6 @@
                 </div>
             </div>
 
-            <!-- Right Pre-Register CTA -->
             <a href="https://wa.me/919866618803?text=Assalamu%20Alaikum,%20I%20would%20like%20early%20information%20for%20Hajj%202027%20packages." 
             class="hidden sm:inline-flex items-center text-yellow-400 font-bold hover:text-yellow-300 text-[11px] uppercase tracking-wider flex-shrink-0 transition-colors pl-2 border-l border-emerald-800/80">
                 Pre-Register →
@@ -234,108 +355,126 @@
         </div>
     </div>
 
-    <nav class="fixed w-full z-50 glass-nav border-b border-emerald-100 shadow-sm">
+    <!-- Navigation Bar -->
+    <nav class="sticky w-full top-[37px] z-50 glass-nav border-b border-emerald-100/80 shadow-sm transition-all">
         <div class="max-w-7xl mx-auto px-6 py-2 md:py-3 flex justify-between items-center relative">
             <div class="flex items-center gap-2 md:gap-4">
                 <div class="hidden md:block w-24"></div>
 
                 <img src="logo.png" alt="Logo" onerror="this.style.display='none'"
-                    class="h-16 w-auto object-contain md:h-24 md:absolute md:top-2 md:left-6 drop-shadow-md z-10">
+                    class="h-16 w-auto object-contain md:h-24 md:absolute md:top-2 md:left-6 drop-shadow-md z-10 transition-transform duration-500 hover:scale-105">
 
                 <div class="flex flex-col border-l-2 border-emerald-100 pl-3 md:pl-4 whitespace-nowrap">
                     <div>
                         <span class="decorative-new" style="margin-bottom: -5px; display: block;">New</span>
                     </div>
 
-                    <span
-                        class="text-lg md:text-xl font-black text-emerald-900 tracking-tight uppercase leading-tight">Al
-                        Haramain</span>
+                    <span class="text-lg md:text-xl font-black text-emerald-900 tracking-tight uppercase leading-tight">
+                        Al Haramain
+                    </span>
 
                     <div class="flex flex-col">
-                        <span class="text-[10px] md:text-sm font-bold text-yellow-600 uppercase mt-0 leading-none">Tours
-                            & Travels</span>
-                        <span
-                            class="text-[7px] md:text-[9px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5">Haj
-                            Group Organiser</span>
+                        <span class="text-[10px] md:text-sm font-bold text-yellow-600 uppercase mt-0 leading-none">Tours & Travels</span>
+                        <span class="text-[7px] md:text-[9px] font-bold text-emerald-700 uppercase tracking-widest mt-0.5">Haj Group Organiser</span>
                     </div>
                 </div>
             </div>
 
-            <div
-                class="hidden lg:flex items-center space-x-8 font-bold text-[11px] uppercase tracking-widest text-emerald-950">
+            <div class="hidden lg:flex items-center space-x-8 font-bold text-[11px] uppercase tracking-widest text-emerald-950">
                 <a href="#" class="hover:text-yellow-600 transition-colors">Home</a>
+                <a href="#services" class="hover:text-yellow-600 transition-colors">Accreditations</a>
+                <a href="#upcoming-hajj" class="hover:text-yellow-600 transition-colors">Hajj 2027</a>
                 <a href="#holy-sites" class="hover:text-yellow-600 transition-colors">Holy Sites</a>
-                <a href="#requirements" class="hover:text-yellow-600 transition-colors">Checklist</a>
                 <a href="tel:+919866618803"
-                    class="bg-emerald-900 text-white px-5 py-2.5 rounded-full shadow-lg hover:bg-emerald-800 transition-all">+91
-                    98666 18803</a>
+                    class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white px-5 py-2.5 rounded-full shadow-lg hover:shadow-emerald-900/30 hover:scale-105 transition-all">
+                    +91 98666 18803
+                </a>
             </div>
         </div>
     </nav>
 
-    <section class="hero-container h-screen flex items-center justify-center text-center text-white px-6">
+    <!-- Animated 3D Interactive Hero Section -->
+    <section class="hero-container min-h-[92vh] flex items-center justify-center text-center text-white px-6 relative">
         <div class="hero-bg"></div>
-        <div data-aos="fade-up" data-aos-duration="1500">
-            <span class="uppercase tracking-[0.4em] text-[10px] mb-6 block font-bold text-yellow-500">MoMA Approved
-                Agency • Kurnool</span>
-            <h1 class="text-5xl md:text-7xl font-serif mb-8 leading-tight">Your Gateway to <br><span
-                    class="italic text-emerald-100 font-light text-4xl md:text-6xl">Spiritual Peace</span></h1>
+        <!-- Live Particle Constellation Canvas -->
+        <canvas id="particleCanvas" class="absolute inset-0 w-full h-full pointer-events-auto z-0"></canvas>
+        
+        <div class="relative z-10 max-w-4xl mx-auto py-16" data-aos="fade-up" data-aos-duration="1400">
+            <span class="uppercase tracking-[0.4em] text-[10px] md:text-xs mb-6 inline-block font-bold text-yellow-400 bg-emerald-950/70 backdrop-blur-md px-5 py-2 rounded-full border border-yellow-500/30 shadow-lg float-gentle">
+                MoMA Approved Agency • Kurnool
+            </span>
+            <h1 class="text-5xl md:text-7xl font-serif mb-8 leading-tight tracking-tight drop-shadow-lg">
+                Your Gateway to <br>
+                <span class="italic text-emerald-100 font-light text-4xl md:text-6xl drop-shadow-md">Spiritual Peace</span>
+            </h1>
             <button onclick="openModal()"
-                class="bg-emerald-600 text-white px-10 py-4 rounded-full hover:bg-emerald-500 transition-all font-bold uppercase text-xs tracking-[0.2em] shadow-xl">
+                class="bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 px-11 py-4 rounded-full transition-all duration-300 font-black uppercase text-xs tracking-[0.25em] shadow-[0_12px_40px_rgba(16,185,129,0.45)] hover:shadow-[0_18px_50px_rgba(16,185,129,0.65)] hover:-translate-y-1 active:translate-y-0">
                 View Latest Packages
             </button>
         </div>
     </section>
 
-    <section id="services" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
+    <!-- 3D Accreditations Grid with Ambient Mesh -->
+    <section id="services" class="py-24 bg-white relative perspective-container overflow-hidden">
+        <div class="ambient-mesh">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="text-center mb-16" data-aos="fade-up">
-                <p class="text-emerald-600 font-bold uppercase tracking-[0.4em] text-[10px] mb-3">Certified Excellence
-                </p>
-                <h2 class="text-3xl font-serif text-slate-900">Trusted for Generations</h2>
-                <div class="w-16 h-1 bg-yellow-500 mx-auto mt-6"></div>
+                <p class="text-emerald-600 font-bold uppercase tracking-[0.4em] text-[10px] mb-3">Certified Excellence</p>
+                <h2 class="text-3xl md:text-4xl font-serif text-slate-900">Trusted for Generations</h2>
+                <div class="w-16 h-1 bg-yellow-500 mx-auto mt-6 rounded-full shadow-sm"></div>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
 
-                <div class="p-8 rounded-3xl bg-emerald-50 border border-emerald-100 transition-all group text-center"
-                    data-aos="fade-up">
-                    <div class="h-20 mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <img src="ksa-hajj-logo.png" alt="KSA Logo" class="h-full w-auto object-contain">
+                <!-- KSA Registered -->
+                <div class="card-3d p-8 rounded-3xl border border-emerald-200/80 text-center cursor-pointer hover:border-emerald-400 transition-colors"
+                    data-tilt data-tilt-max="14" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25" data-aos="fade-up">
+                    <div class="h-20 mb-6 flex items-center justify-center pop-3d-high">
+                        <img src="ksa-hajj-logo.png" alt="KSA Logo" class="h-full w-auto object-contain drop-shadow-md">
                     </div>
-                    <h4 class="font-bold text-emerald-900 mb-1 text-lg">KSA Registered</h4>
-                    <p class="text-[10px] uppercase font-bold text-emerald-600/60 tracking-widest mb-3">Ministry of Hajj
-                        & Umrah</p>
-                    <p class="text-slate-500 text-sm">Official authorized organizer for groups from India.</p>
+                    <div class="pop-3d-mid">
+                        <h4 class="font-bold text-emerald-950 mb-1 text-lg">KSA Registered</h4>
+                        <p class="text-[10px] uppercase font-bold text-emerald-600 tracking-widest mb-3">Ministry of Hajj & Umrah</p>
+                        <p class="text-slate-500 text-xs leading-relaxed pop-3d-low">Official authorized organizer for groups from India.</p>
+                    </div>
                 </div>
 
-                <div class="p-8 rounded-3xl bg-white border border-slate-100 hover:shadow-lg transition-all group text-center"
-                    data-aos="fade-up" data-aos-delay="100">
-                    <div class="h-20 mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <img src="iata-logo.png" alt="IATA Logo" class="h-full w-auto object-contain">
+                <!-- IATA Approved -->
+                <div class="card-3d p-8 rounded-3xl border border-slate-200 text-center cursor-pointer hover:border-emerald-300 transition-colors"
+                    data-tilt data-tilt-max="14" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-20 mb-6 flex items-center justify-center pop-3d-high">
+                        <img src="iata-logo.png" alt="IATA Logo" class="h-full w-auto object-contain drop-shadow-md">
                     </div>
-                    <h4 class="font-bold text-slate-800 mb-1 text-lg">IATA Approved</h4>
-                    <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">Global Accreditation
-                    </p>
-                    <p class="text-slate-500 text-sm">International standards for travel and visa logistics.</p>
+                    <div class="pop-3d-mid">
+                        <h4 class="font-bold text-slate-900 mb-1 text-lg">IATA Approved</h4>
+                        <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">Global Accreditation</p>
+                        <p class="text-slate-500 text-xs leading-relaxed pop-3d-low">International standards for travel and visa logistics.</p>
+                    </div>
                 </div>
 
-                <div class="p-8 rounded-3xl bg-white border border-slate-100 hover:shadow-lg transition-all group text-center"
-                    data-aos="fade-up" data-aos-delay="200">
-                    <div class="h-20 mb-6 flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <img src="moma-logo.png" alt="MOMA Logo" class="h-full w-auto object-contain"
+                <!-- Govt. Recognized -->
+                <div class="card-3d p-8 rounded-3xl border border-slate-200 text-center cursor-pointer hover:border-emerald-300 transition-colors"
+                    data-tilt data-tilt-max="14" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-20 mb-6 flex items-center justify-center pop-3d-high">
+                        <img src="moma-logo.png" alt="MOMA Logo" class="h-full w-auto object-contain drop-shadow-md"
                             style="filter: sepia(1) saturate(5) hue-rotate(100deg) brightness(0.8);">
                     </div>
-                    <h4 class="font-bold text-slate-800 mb-1 text-lg">Govt. Recognized</h4>
-                    <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">HGO Certified</p>
-                    <p class="text-slate-500 text-sm">Recognized Haj Group Organizer by Govt. of India.</p>
+                    <div class="pop-3d-mid">
+                        <h4 class="font-bold text-slate-900 mb-1 text-lg">Govt. Recognized</h4>
+                        <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">HGO Certified</p>
+                        <p class="text-slate-500 text-xs leading-relaxed pop-3d-low">Recognized Haj Group Organizer by Govt. of India.</p>
+                    </div>
                 </div>
 
-                <div class="p-8 rounded-3xl bg-white border border-slate-100 hover:shadow-lg transition-all group text-center"
-                    data-aos="fade-up" data-aos-delay="300">
-                    <div
-                        class="h-20 mb-6 flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
-                        <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                <!-- Family Care -->
+                <div class="card-3d p-8 rounded-3xl border border-slate-200 text-center cursor-pointer hover:border-emerald-300 transition-colors"
+                    data-tilt data-tilt-max="14" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-20 mb-6 flex items-center justify-center text-emerald-600 pop-3d-high">
+                        <svg class="w-12 h-12 drop-shadow-sm float-gentle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
                             stroke-linecap="round" stroke-linejoin="round">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                             <circle cx="9" cy="7" r="4" />
@@ -343,45 +482,56 @@
                             <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                         </svg>
                     </div>
-                    <h4 class="font-bold text-slate-800 mb-1 text-lg">Family Care</h4>
-                    <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">Dedicated Support</p>
-                    <p class="text-slate-500 text-sm">Special assistance for elderly pilgrims and families.</p>
+                    <div class="pop-3d-mid">
+                        <h4 class="font-bold text-slate-900 mb-1 text-lg">Family Care</h4>
+                        <p class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mb-3">Dedicated Support</p>
+                        <p class="text-slate-500 text-xs leading-relaxed pop-3d-low">Special assistance for elderly pilgrims and families.</p>
+                    </div>
                 </div>
 
             </div>
         </div>
     </section>
 
-    <!-- Upcoming Hajj 2027 Section -->
-    <section id="upcoming-hajj" class="py-16 bg-slate-50 border-y border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <span class="text-emerald-800 font-bold uppercase tracking-[0.3em] text-[10px] bg-emerald-100 px-3 py-1 rounded-full">Advance Planning</span>
-                <h2 class="text-3xl font-serif text-slate-900 mt-3">Hajj 2027 Tentative Packages</h2>
-                <p class="text-slate-500 text-xs mt-2">Planned for May 2027 • Exact flight schedules and hotels will be finalized soon</p>
-                <div class="w-16 h-0.5 bg-yellow-500 mx-auto mt-4"></div>
+    <!-- Upcoming Hajj 2027 Section with Animated Glowing Borders -->
+    <section id="upcoming-hajj" class="py-20 bg-slate-100/70 border-y border-slate-200/80 relative perspective-container overflow-hidden">
+        <div class="ambient-mesh">
+            <div class="blob blob-3"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span class="text-emerald-800 font-extrabold uppercase tracking-[0.3em] text-[10px] bg-emerald-200/80 px-4 py-1.5 rounded-full border border-emerald-300 shadow-sm inline-block">
+                    Advance Planning
+                </span>
+                <h2 class="text-3xl md:text-4xl font-serif text-slate-900 mt-4">Hajj 2027 Tentative Packages</h2>
+                <p class="text-slate-500 text-xs mt-2">Planned for May 2027 • Exact flight schedules and hotels will be finalized upon ministry releases</p>
+                <div class="w-16 h-0.5 bg-yellow-500 mx-auto mt-4 rounded-full"></div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
                 
                 <!-- Standard Package Card (30-35 Days) -->
-                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                <div class="animated-gradient-border card-3d p-8 flex flex-col justify-between cursor-pointer"
+                    data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" data-aos="fade-up" data-aos-delay="100">
                     <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">Option 01</span>
+                        <div class="flex justify-between items-start mb-4 pop-3d-low">
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100">Option 01</span>
                             <span class="text-xs font-semibold text-slate-400">May 2027 Departure</span>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900">Standard Hajj Package</h3>
-                        <p class="text-2xl font-black text-emerald-900 mt-1 mb-4">30 – 35 Days <span class="text-xs font-normal text-slate-500 italic block">Complete & Relaxed Spiritual Journey</span></p>
-
-                        <!-- Service Badges -->
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="text-[10px] font-bold uppercase bg-emerald-900 text-emerald-100 px-2.5 py-1 rounded-md">VIP Moallim</span>
-                            <span class="text-[10px] font-bold uppercase bg-yellow-100 text-yellow-900 px-2.5 py-1 rounded-md">Zone 2</span>
-                            <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-md">Category A Services</span>
+                        <div class="pop-3d-mid">
+                            <h3 class="text-2xl font-bold text-slate-900">Standard Hajj Package</h3>
+                            <p class="text-3xl font-black text-emerald-900 mt-1 mb-4">30 – 35 Days <span class="text-xs font-normal text-slate-500 italic block">Complete & Relaxed Spiritual Journey</span></p>
                         </div>
 
-                        <ul class="text-xs text-slate-600 space-y-2.5 mb-6">
+                        <!-- Service Badges -->
+                        <div class="flex flex-wrap gap-1.5 mb-6 pop-3d-mid">
+                            <span class="text-[10px] font-bold uppercase bg-emerald-900 text-emerald-100 px-3 py-1 rounded-md shadow-sm">VIP Moallim</span>
+                            <span class="text-[10px] font-bold uppercase bg-yellow-100 text-yellow-900 px-3 py-1 rounded-md border border-yellow-200">Zone 2</span>
+                            <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-900 px-3 py-1 rounded-md border border-emerald-200">Category A Services</span>
+                        </div>
+
+                        <ul class="text-xs text-slate-600 space-y-2.5 mb-8 pop-3d-low">
                             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Full extended stay in Makkah Mukarramah & Madinah Munawwarah</li>
                             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Premium tent allocations & Mina/Arafat guidance</li>
                             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Dedicated experienced group leaders throughout</li>
@@ -389,29 +539,32 @@
                     </div>
 
                     <a href="https://wa.me/919866618803?text=Assalamu%20Alaikum,%20I%20am%20interested%20in%20the%20Standard%20Hajj%20Package%20(30-35%20days)%20with%20VIP%20Moallim%20planned%20for%20May%202027." 
-                    class="w-full text-center py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md">
+                    class="pop-3d-high w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-800 hover:from-emerald-800 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg">
                         Inquire Standard Package
                     </a>
                 </div>
 
                 <!-- Short Package Card (17-20 Days) -->
-                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+                <div class="animated-gradient-border card-3d p-8 flex flex-col justify-between cursor-pointer"
+                    data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2" data-aos="fade-up" data-aos-delay="200">
                     <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-yellow-800 bg-yellow-50 px-2.5 py-1 rounded-lg">Option 02</span>
+                        <div class="flex justify-between items-start mb-4 pop-3d-low">
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-yellow-800 bg-yellow-50 px-3 py-1 rounded-lg border border-yellow-100">Option 02</span>
                             <span class="text-xs font-semibold text-slate-400">May 2027 Departure</span>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900">Short Duration Hajj Package</h3>
-                        <p class="text-2xl font-black text-emerald-900 mt-1 mb-4">17 – 20 Days <span class="text-xs font-normal text-slate-500 italic block">Specially Designed for Working Professionals</span></p>
-
-                        <!-- Service Badges -->
-                        <div class="flex flex-wrap gap-1.5 mb-6">
-                            <span class="text-[10px] font-bold uppercase bg-emerald-900 text-emerald-100 px-2.5 py-1 rounded-md">VIP Moallim</span>
-                            <span class="text-[10px] font-bold uppercase bg-yellow-100 text-yellow-900 px-2.5 py-1 rounded-md">Zone 2</span>
-                            <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-md">Category A Services</span>
+                        <div class="pop-3d-mid">
+                            <h3 class="text-2xl font-bold text-slate-900">Short Duration Hajj Package</h3>
+                            <p class="text-2xl font-black text-emerald-900 mt-1 mb-4">17 – 20 Days <span class="text-xs font-normal text-slate-500 italic block">Specially Designed for Working Professionals</span></p>
                         </div>
 
-                        <ul class="text-xs text-slate-600 space-y-2.5 mb-6">
+                        <!-- Service Badges -->
+                        <div class="flex flex-wrap gap-1.5 mb-6 pop-3d-mid">
+                            <span class="text-[10px] font-bold uppercase bg-emerald-900 text-emerald-100 px-3 py-1 rounded-md shadow-sm">VIP Moallim</span>
+                            <span class="text-[10px] font-bold uppercase bg-yellow-100 text-yellow-900 px-3 py-1 rounded-md border border-yellow-200">Zone 2</span>
+                            <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-900 px-3 py-1 rounded-md border border-emerald-200">Category A Services</span>
+                        </div>
+
+                        <ul class="text-xs text-slate-600 space-y-2.5 mb-8 pop-3d-low">
                             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Compact schedule focused on core Manasik-e-Hajj</li>
                             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Premium tent allocations & VIP transport links</li>
                             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Direct flight options & dedicated logistical support</li>
@@ -419,7 +572,7 @@
                     </div>
 
                     <a href="https://wa.me/919866618803?text=Assalamu%20Alaikum,%20I%20am%20interested%20in%20the%20Short%20Hajj%20Package%20(17-20%20days)%20with%20VIP%20Moallim%20planned%20for%20May%202027." 
-                    class="w-full text-center py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md">
+                    class="pop-3d-high w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg">
                         Inquire Short Package
                     </a>
                 </div>
@@ -428,35 +581,32 @@
         </div>
     </section>
 
-    <section id="holy-sites" class="py-20 bg-slate-50">
+    <!-- Holy Sites 3D Parallax Cards -->
+    <section id="holy-sites" class="py-24 bg-white perspective-container">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-12">
+            <div class="text-center mb-14">
                 <p class="text-emerald-600 font-bold uppercase tracking-[0.4em] text-[10px] mb-3">The Blessed Cities</p>
-                <h2 class="text-3xl font-serif text-slate-900">Makkah & Madinah</h2>
-                <div class="w-16 h-0.5 bg-yellow-500 mx-auto mt-4"></div>
+                <h2 class="text-3xl md:text-4xl font-serif text-slate-900">Makkah & Madinah</h2>
+                <div class="w-16 h-0.5 bg-yellow-500 mx-auto mt-4 rounded-full"></div>
             </div>
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="group relative h-[450px] rounded-[2rem] overflow-hidden shadow-2xl" data-aos="fade-right">
-                    <img src="makkah.jpg"
-                        class="w-full h-full object-cover group-hover:scale-110 transition duration-1000" alt="Makkah">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 to-transparent flex items-end p-10">
-                        <div>
-                            <span class="text-yellow-500 font-bold uppercase tracking-widest text-xs">Masjid
-                                Al-Haram</span>
-                            <h3 class="text-3xl font-serif text-white mt-2">Makkah Al-Mukarramah</h3>
+                <div class="group relative h-[460px] rounded-[2.5rem] overflow-hidden shadow-2xl cursor-pointer" 
+                    data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25" data-aos="fade-right">
+                    <img src="makkah.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000" alt="Makkah">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/40 to-transparent flex items-end p-10">
+                        <div class="pop-3d-mid">
+                            <span class="text-yellow-400 font-bold uppercase tracking-widest text-xs">Masjid Al-Haram</span>
+                            <h3 class="text-3xl font-serif text-white mt-1">Makkah Al-Mukarramah</h3>
                         </div>
                     </div>
                 </div>
-                <div class="group relative h-[450px] rounded-[2rem] overflow-hidden shadow-2xl" data-aos="fade-left">
-                    <img src="madinah.jpg"
-                        class="w-full h-full object-cover group-hover:scale-110 transition duration-1000" alt="Madinah">
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 to-transparent flex items-end p-10">
-                        <div>
-                            <span class="text-yellow-500 font-bold uppercase tracking-widest text-xs">Masjid
-                                Al-Nabawi</span>
-                            <h3 class="text-3xl font-serif text-white mt-2">Madinah Al-Munawwarah</h3>
+                <div class="group relative h-[460px] rounded-[2.5rem] overflow-hidden shadow-2xl cursor-pointer" 
+                    data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25" data-aos="fade-left">
+                    <img src="madinah.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-1000" alt="Madinah">
+                    <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/40 to-transparent flex items-end p-10">
+                        <div class="pop-3d-mid">
+                            <span class="text-yellow-400 font-bold uppercase tracking-widest text-xs">Masjid Al-Nabawi</span>
+                            <h3 class="text-3xl font-serif text-white mt-1">Madinah Al-Munawwarah</h3>
                         </div>
                     </div>
                 </div>
@@ -467,13 +617,11 @@
     <!-- Package Modal -->
     <div id="packageModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center px-4">
         <div class="absolute inset-0 bg-emerald-950/90 backdrop-blur-md" onclick="closeModal()"></div>
-        <div
-            class="relative bg-white w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-2xl border border-emerald-100">
-            <div class="bg-emerald-900 p-8 text-white relative">
+        <div class="relative bg-white w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-2xl border border-emerald-100 animate-[chatSlideUp_0.3s_ease]">
+            <div class="bg-gradient-to-r from-emerald-900 to-emerald-950 p-8 text-white relative">
                 <button onclick="closeModal()"
                     class="absolute top-6 right-8 text-white/50 hover:text-white text-3xl">×</button>
-                <span class="text-yellow-500 text-[10px] font-bold uppercase tracking-widest block mb-2">Confirmed November
-                    Departure</span>
+                <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-widest block mb-2">Confirmed November Departure</span>
                 <h3 id="pkgTitle" class="text-3xl font-serif mb-1">Umrah Deluxe Package</h3>
                 <p class="text-emerald-300 text-xs font-medium italic">15 Days Spiritual Journey</p>
             </div>
@@ -502,7 +650,7 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Premium Flight Route Section -->
+                    <!-- Flight Route -->
                     <div class="col-span-2 bg-amber-50/60 p-4 rounded-2xl border border-amber-100/80">
                         <div class="flex justify-between items-center mb-3">
                             <p class="text-[9px] uppercase font-bold text-amber-800 tracking-wider">Flight Itinerary</p>
@@ -513,53 +661,39 @@
                                     <span class="text-sm font-extrabold text-amber-950 block leading-tight">HYD</span>
                                     <span class="text-[8px] text-amber-800/60 block">Hyderabad</span>
                                 </div>
-
                                 <div class="flex flex-col items-center flex-grow min-w-[30px] relative">
                                     <span class="text-[8px] text-amber-700/60 font-medium mb-0.5">Outbound</span>
                                     <div class="w-full flex items-center justify-center relative">
-                                        <div
-                                            class="absolute left-0 right-0 h-[1px] bg-amber-200 border-dashed border-t">
-                                        </div>
+                                        <div class="absolute left-0 right-0 h-[1px] bg-amber-200 border-dashed border-t"></div>
                                         <div class="z-10 bg-amber-50 px-1 text-amber-700">
-                                            <svg class="w-3.5 h-3.5 transform rotate-90" fill="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path
-                                                    d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5l8 2.5z" />
+                                            <svg class="w-3.5 h-3.5 transform rotate-90" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5l8 2.5z" />
                                             </svg>
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="text-right flex-shrink-0">
                                     <span class="text-sm font-extrabold text-amber-950 block leading-tight">JED</span>
                                     <span class="text-[8px] text-amber-800/60 block">Jeddah</span>
                                 </div>
                             </div>
-
                             <div class="h-8 w-px bg-amber-200/60 mx-1"></div>
-
                             <div class="flex items-center gap-2 flex-1">
                                 <div class="text-left flex-shrink-0">
                                     <span class="text-sm font-extrabold text-amber-950 block leading-tight">JED</span>
                                     <span class="text-[8px] text-amber-800/60 block">Jeddah</span>
                                 </div>
-
                                 <div class="flex flex-col items-center flex-grow min-w-[30px] relative">
                                     <span class="text-[8px] text-amber-700/60 font-medium mb-0.5">Inbound</span>
                                     <div class="w-full flex items-center justify-center relative">
-                                        <div
-                                            class="absolute left-0 right-0 h-[1px] bg-amber-200 border-dashed border-t">
-                                        </div>
+                                        <div class="absolute left-0 right-0 h-[1px] bg-amber-200 border-dashed border-t"></div>
                                         <div class="z-10 bg-amber-50 px-1 text-amber-700">
-                                            <svg class="w-3.5 h-3.5 transform rotate-90" fill="currentColor"
-                                                viewBox="0 0 24 24">
-                                                <path
-                                                    d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5l8 2.5z" />
+                                            <svg class="w-3.5 h-3.5 transform rotate-90" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5l8 2.5z" />
                                             </svg>
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="text-right flex-shrink-0">
                                     <span class="text-sm font-extrabold text-amber-950 block leading-tight">HYD</span>
                                     <span class="text-[8px] text-amber-800/60 block">Hyderabad</span>
@@ -569,12 +703,10 @@
                     </div>
                 </div>
 
-                <p class="text-slate-500 text-sm text-center mb-6">Package price starts from <span
-                        class="text-emerald-700 font-bold">Rs. 1,25,000</span>. Includes return flights (HYD-JED,
-                    JED-HYD), premium stays, and guided tours.</p>
+                <p class="text-slate-500 text-sm text-center mb-6">Package price starts from <span class="text-emerald-700 font-bold">Rs. 1,25,000</span>. Includes return flights (HYD-JED, JED-HYD), premium stays, and guided tours.</p>
 
                 <a id="pkgWhatsapp" href="#"
-                    class="w-full bg-emerald-700 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-emerald-600 transition-all shadow-lg">
+                    class="w-full bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-emerald-700/30">
                     Book Now via WhatsApp
                 </a>
             </div>
@@ -583,7 +715,7 @@
 
     <!-- AI Chat Window -->
     <div id="chat-window" class="chat-window">
-        <div class="bg-emerald-900 text-white p-4 flex justify-between items-center border-b border-emerald-800">
+        <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-4 flex justify-between items-center border-b border-emerald-700">
             <div class="flex items-center gap-2.5">
                 <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
                 <div>
@@ -619,7 +751,7 @@
         <span class="text-xs tracking-wider uppercase">Ask Assistant</span>
     </div>
 
-    <footer class="bg-emerald-950 text-emerald-100/60 py-16">
+    <footer class="bg-emerald-950 text-emerald-100/60 py-16 relative z-10">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12 border-b border-emerald-900 pb-12">
             <div>
                 <div class="flex items-center gap-3 mb-6">
@@ -627,25 +759,21 @@
                         class="h-12 w-auto brightness-200">
                     <h4 class="text-white font-bold italic tracking-wider">NEW AL HARAMAIN TOURS AND TRAVELS</h4>
                 </div>
-                <p class="text-sm leading-relaxed">Serving the pilgrims for 16+ years with trust and dedication. MoMA
-                    Approved Agency.</p>
+                <p class="text-sm leading-relaxed">Serving the pilgrims for 16+ years with trust and dedication. MoMA Approved Agency.</p>
             </div>
             <div>
                 <h4 class="text-white font-bold mb-6">Our Location</h4>
                 <p class="text-sm mb-2 text-white font-medium">#40/306, Near Reddy Timber, Bhagya Nagar</p>
                 <p class="text-sm mb-4">Kurnool, AP - 518004</p>
                 <a href="https://maps.google.com" target="_blank"
-                    class="text-yellow-500 text-xs font-bold uppercase underline">Get Directions</a>
+                    class="text-yellow-400 hover:text-yellow-300 text-xs font-bold uppercase underline">Get Directions</a>
             </div>
             <div>
                 <h4 class="text-white font-bold mb-6">Accreditations</h4>
                 <div class="space-y-2">
-                    <p class="text-[10px] uppercase font-bold tracking-widest">IATA Member: <span
-                            class="text-white ml-2">Verified</span></p>
-                    <p class="text-[10px] uppercase font-bold tracking-widest">HGO India: <span
-                            class="text-white ml-2">Registered</span></p>
-                    <p class="text-[10px] uppercase font-bold tracking-widest">KSA Ministry: <span
-                            class="text-white ml-2">Approved</span></p>
+                    <p class="text-[10px] uppercase font-bold tracking-widest">IATA Member: <span class="text-white ml-2">Verified</span></p>
+                    <p class="text-[10px] uppercase font-bold tracking-widest">HGO India: <span class="text-white ml-2">Registered</span></p>
+                    <p class="text-[10px] uppercase font-bold tracking-widest">KSA Ministry: <span class="text-white ml-2">Approved</span></p>
                 </div>
             </div>
         </div>
@@ -662,9 +790,114 @@
         <span class="text-sm uppercase tracking-tight font-bold">WhatsApp Desk</span>
     </a>
 
+    <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script>
         AOS.init({ once: true, duration: 1000 });
+
+        // Initialize 3D Tilt
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.22,
+            perspective: 1100
+        });
+
+        // Interactive Constellation & Gold Dust System
+        const canvas = document.getElementById('particleCanvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: null, y: null, radius: 120 };
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            for (let i = 0; i < 55; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 1,
+                    speedY: Math.random() * -0.5 - 0.2,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, idx) => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < -5) {
+                        p.y = canvas.height + 5;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+
+                    // Particle point
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(234, 179, 8, ${p.opacity})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(234, 179, 8, 0.5)';
+                    ctx.fill();
+
+                    // Mouse interactive link
+                    if (mouse.x !== null && mouse.y !== null) {
+                        const dx = p.x - mouse.x;
+                        const dy = p.y - mouse.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.strokeStyle = `rgba(234, 179, 8, ${1 - distance / mouse.radius * 0.8})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Inter-particle links
+                    for (let j = idx + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 75) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(234, 179, 8, ${(1 - dist / 75) * 0.18})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        }
 
         function openModal() {
             const message = encodeURIComponent("Assalamu Alaikum, I am interested in your 15 Days Umrah Deluxe Package departing on 22nd November (HYD-JED & JED-HYD flights). Please share more details.");
@@ -679,10 +912,7 @@
         // ==========================================
         // AI CHATBOT LOGIC
         // ==========================================
-        
-        // Single root endpoint for API Gateway stage 'chat'
         const API_GATEWAY_URL = "https://1uzvmpegpi.execute-api.ap-south-2.amazonaws.com/chat";
-
         let chatSessionId = sessionStorage.getItem("alharamain_chat_session") || "";
 
         function toggleChat() {
@@ -726,7 +956,6 @@
                 }
 
                 const data = await response.json();
-                console.log("Chatbot response payload:", data);
                 
                 if (data.session_id) {
                     chatSessionId = data.session_id;
