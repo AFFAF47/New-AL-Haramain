@@ -614,39 +614,39 @@
         </div>
     </section>
 
-    <!-- Package Modal -->
+    <!-- Dynamic Package Modal (Synced with Google Sheet) -->
     <div id="packageModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center px-4">
         <div class="absolute inset-0 bg-emerald-950/90 backdrop-blur-md" onclick="closeModal()"></div>
         <div class="relative bg-white w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-2xl border border-emerald-100 animate-[chatSlideUp_0.3s_ease]">
             <div class="bg-gradient-to-r from-emerald-900 to-emerald-950 p-8 text-white relative">
                 <button onclick="closeModal()"
                     class="absolute top-6 right-8 text-white/50 hover:text-white text-3xl">×</button>
-                <span class="text-yellow-400 text-[10px] font-bold uppercase tracking-widest block mb-2">Confirmed November Departure</span>
+                <span id="pkgBadge" class="text-yellow-400 text-[10px] font-bold uppercase tracking-widest block mb-2">Confirmed November Departure</span>
                 <h3 id="pkgTitle" class="text-3xl font-serif mb-1">Umrah Deluxe Package</h3>
-                <p class="text-emerald-300 text-xs font-medium italic">15 Days Spiritual Journey</p>
+                <p id="pkgSubtitle" class="text-emerald-300 text-xs font-medium italic">15 Days Spiritual Journey</p>
             </div>
 
             <div class="p-8">
                 <div class="grid grid-cols-2 gap-4 mb-8">
                     <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
                         <p class="text-[9px] uppercase font-bold text-slate-400 tracking-tighter mb-1">Departure</p>
-                        <p class="text-sm font-bold text-emerald-900">22nd November</p>
+                        <p id="pkgDeparture" class="text-sm font-bold text-emerald-900">22nd November</p>
                     </div>
                     <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center">
                         <p class="text-[9px] uppercase font-bold text-slate-400 tracking-tighter mb-1">Arrival</p>
-                        <p class="text-sm font-bold text-emerald-900">6th December</p>
+                        <p id="pkgArrival" class="text-sm font-bold text-emerald-900">6th December</p>
                     </div>
                     <div class="col-span-2 bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
                         <div class="flex justify-between items-center px-2">
                             <div class="text-left">
                                 <p class="text-[9px] uppercase font-bold text-emerald-600 mb-1">Makkah Hotel</p>
-                                <p class="text-xs font-bold text-slate-800">Rehab AL Taqwa</p>
-                                <p class="text-[8px] text-yellow-600">★★★</p>
+                                <p id="pkgMakkahHotel" class="text-xs font-bold text-slate-800">Rehab AL Taqwa</p>
+                                <p id="pkgMakkahStars" class="text-[8px] text-yellow-600">★★★</p>
                             </div>
                             <div class="text-right">
                                 <p class="text-[9px] uppercase font-bold text-emerald-600 mb-1">Madinah Hotel</p>
-                                <p class="text-xs font-bold text-slate-800">Mukhtara Plaza</p>
-                                <p class="text-[8px] text-yellow-600">★★★</p>
+                                <p id="pkgMadinahHotel" class="text-xs font-bold text-slate-800">Mukhtara Plaza</p>
+                                <p id="pkgMadinahStars" class="text-[8px] text-yellow-600">★★★</p>
                             </div>
                         </div>
                     </div>
@@ -703,7 +703,9 @@
                     </div>
                 </div>
 
-                <p class="text-slate-500 text-sm text-center mb-6">Package price starts from <span class="text-emerald-700 font-bold">Rs. 1,25,000</span>. Includes return flights (HYD-JED, JED-HYD), premium stays, and guided tours.</p>
+                <p class="text-slate-500 text-sm text-center mb-6">
+                    Package price starts from <span id="pkgPrice" class="text-emerald-700 font-bold">Rs. 1,25,000</span>. Includes return flights (HYD-JED, JED-HYD), premium stays, and guided tours.
+                </p>
 
                 <a id="pkgWhatsapp" href="#"
                     class="w-full bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-emerald-700/30">
@@ -855,7 +857,6 @@
                     if (p.x < 0) p.x = canvas.width;
                     if (p.x > canvas.width) p.x = 0;
 
-                    // Particle point
                     ctx.beginPath();
                     ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
                     ctx.fillStyle = `rgba(234, 179, 8, ${p.opacity})`;
@@ -863,7 +864,6 @@
                     ctx.shadowColor = 'rgba(234, 179, 8, 0.5)';
                     ctx.fill();
 
-                    // Mouse interactive link
                     if (mouse.x !== null && mouse.y !== null) {
                         const dx = p.x - mouse.x;
                         const dy = p.y - mouse.y;
@@ -878,7 +878,6 @@
                         }
                     }
 
-                    // Inter-particle links
                     for (let j = idx + 1; j < particles.length; j++) {
                         const p2 = particles[j];
                         const dx = p.x - p2.x;
@@ -899,8 +898,77 @@
             animateParticles();
         }
 
+        // ==========================================
+        // DYNAMIC GOOGLE SHEET PACKAGE LOADER
+        // ==========================================
+        const PACKAGE_SHEET_CSV_URL = "YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL";
+
+        let livePackage = {
+            badge: "Confirmed November Departure",
+            title: "Umrah Deluxe Package",
+            subtitle: "15 Days Spiritual Journey",
+            departure: "22nd November",
+            arrival: "6th December",
+            makkah_hotel: "Rehab AL Taqwa",
+            makkah_stars: "★★★",
+            madinah_hotel: "Mukhtara Plaza",
+            madinah_stars: "★★★",
+            price: "Rs. 1,25,000"
+        };
+
+        function parseCSVRow(row) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let char of row) {
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        async function loadDynamicPackage() {
+            if (!PACKAGE_SHEET_CSV_URL || PACKAGE_SHEET_CSV_URL.includes("YOUR_PUBLISHED")) return;
+            try {
+                const res = await fetch(`${PACKAGE_SHEET_CSV_URL}&t=${Date.now()}`);
+                const csvText = await res.text();
+                const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== "");
+                if (lines.length >= 2) {
+                    const headers = parseCSVRow(lines[0]).map(h => h.toLowerCase());
+                    const values = parseCSVRow(lines[1]);
+                    headers.forEach((key, idx) => {
+                        if (values[idx]) livePackage[key] = values[idx];
+                    });
+                }
+            } catch (err) {
+                console.warn("Using fallback package data:", err);
+            }
+        }
+
+        loadDynamicPackage();
+
         function openModal() {
-            const message = encodeURIComponent("Assalamu Alaikum, I am interested in your 15 Days Umrah Deluxe Package departing on 22nd November (HYD-JED & JED-HYD flights). Please share more details.");
+            document.getElementById('pkgBadge').innerText = livePackage.badge;
+            document.getElementById('pkgTitle').innerText = livePackage.title;
+            document.getElementById('pkgSubtitle').innerText = livePackage.subtitle;
+            document.getElementById('pkgDeparture').innerText = livePackage.departure;
+            document.getElementById('pkgArrival').innerText = livePackage.arrival;
+            document.getElementById('pkgMakkahHotel').innerText = livePackage.makkah_hotel;
+            document.getElementById('pkgMakkahStars').innerText = livePackage.makkah_stars;
+            document.getElementById('pkgMadinahHotel').innerText = livePackage.madinah_hotel;
+            document.getElementById('pkgMadinahStars').innerText = livePackage.madinah_stars;
+            document.getElementById('pkgPrice').innerText = livePackage.price;
+
+            const message = encodeURIComponent(
+                `Assalamu Alaikum, I am interested in your ${livePackage.title} (${livePackage.subtitle}) departing on ${livePackage.departure} and arriving on ${livePackage.arrival}. Please share more details.`
+            );
             document.getElementById('pkgWhatsapp').href = "https://wa.me/919866618803?text=" + message;
             document.getElementById('packageModal').classList.remove('hidden');
         }
