@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Al Haramain Tours & Travels | Kurnool</title>
     <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2XLVFJ2RJG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2XLVFJ2RJG');
+    </script>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
     <style>
@@ -349,7 +359,8 @@
             </div>
 
             <a href="https://wa.me/919866618803?text=Assalamu%20Alaikum,%20I%20would%20like%20early%20information%20for%20Hajj%202027%20packages." 
-            class="hidden sm:inline-flex items-center text-yellow-400 font-bold hover:text-yellow-300 text-[11px] uppercase tracking-wider flex-shrink-0 transition-colors pl-2 border-l border-emerald-800/80">
+               onclick="trackEvent('whatsapp_click', { location: 'top_banner', package_name: 'Hajj 2027' })"
+               class="hidden sm:inline-flex items-center text-yellow-400 font-bold hover:text-yellow-300 text-[11px] uppercase tracking-wider flex-shrink-0 transition-colors pl-2 border-l border-emerald-800/80">
                 Pre-Register →
             </a>
         </div>
@@ -386,7 +397,8 @@
                 <a href="#upcoming-hajj" class="hover:text-yellow-600 transition-colors">Hajj 2027</a>
                 <a href="#holy-sites" class="hover:text-yellow-600 transition-colors">Holy Sites</a>
                 <a href="tel:+919866618803"
-                    class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white px-5 py-2.5 rounded-full shadow-lg hover:shadow-emerald-900/30 hover:scale-105 transition-all">
+                   onclick="trackEvent('phone_click', { location: 'navbar' })"
+                   class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white px-5 py-2.5 rounded-full shadow-lg hover:shadow-emerald-900/30 hover:scale-105 transition-all">
                     +91 98666 18803
                 </a>
             </div>
@@ -565,7 +577,8 @@
                     </div>
 
                     <a href="https://wa.me/919866618803?text=Assalamu%20Alaikum,%20I%20am%20interested%20in%20the%20Standard%20Hajj%202027%20Package%20(30-35%20days%2C%20Hilton%20Convention%20%26%20Nazal%20Dream%20Zone%202)%20planned%20for%20May%202027." 
-                    class="pop-3d-high w-full text-center py-4 rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-800 hover:from-emerald-800 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg">
+                       onclick="trackEvent('whatsapp_click', { location: 'hajj_2027_card', package_name: 'Standard Hajj 2027' })"
+                       class="pop-3d-high w-full text-center py-4 rounded-2xl bg-gradient-to-r from-emerald-900 to-emerald-800 hover:from-emerald-800 hover:to-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md hover:shadow-lg">
                         Inquire Hajj 2027 Package
                     </a>
                 </div>
@@ -701,6 +714,7 @@
                 </p>
 
                 <a id="pkgWhatsapp" href="#"
+                    onclick="trackEvent('whatsapp_click', { location: 'umrah_modal', package_name: livePackage.title })"
                     class="w-full bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-emerald-700/30">
                     Book Now via WhatsApp
                 </a>
@@ -761,6 +775,7 @@
                 <p class="text-sm mb-2 text-white font-medium">#40/306, Near Reddy Timber, Bhagya Nagar</p>
                 <p class="text-sm mb-4">Kurnool, AP - 518004</p>
                 <a href="https://maps.google.com" target="_blank"
+                    onclick="trackEvent('directions_click', { location: 'footer' })"
                     class="text-yellow-400 hover:text-yellow-300 text-xs font-bold uppercase underline">Get Directions</a>
             </div>
             <div>
@@ -777,7 +792,9 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/919866618803" class="whatsapp-float group">
+    <a href="https://wa.me/919866618803"
+       onclick="trackEvent('whatsapp_click', { location: 'floating_button' })"
+       class="whatsapp-float group">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
             <path
                 d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.898 7.898 0 0 0-2.327-5.607z" />
@@ -790,6 +807,33 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script>
         AOS.init({ once: true, duration: 1000 });
+
+        // ==========================================
+        // GA4 EVENT TRACKING HELPER
+        // ==========================================
+        function trackEvent(eventName, params = {}) {
+            if (typeof gtag === 'function') {
+                gtag('event', eventName, params);
+            }
+        }
+
+        // Track which page sections visitors actually scroll to and check
+        if ('IntersectionObserver' in window) {
+            const viewedSections = new Set();
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !viewedSections.has(entry.target.id)) {
+                        viewedSections.add(entry.target.id);
+                        trackEvent('section_view', { section_id: entry.target.id });
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            ['services', 'upcoming-hajj', 'holy-sites'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) sectionObserver.observe(el);
+            });
+        }
 
         // Initialize 3D Tilt
         VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
@@ -894,7 +938,7 @@
         // ==========================================
         // DYNAMIC GOOGLE SHEET PACKAGE LOADER
         // ==========================================
-        const PACKAGE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRupzN4A8a_uwe05B27SJgFE2klNV85aXZbf91BHPPpNU5rxqrLKD_f109GB8Ucl5CtS-kfY7R0fOdN/pub?gid=0&single=true&output=csv";
+        const PACKAGE_SHEET_CSV_URL = "YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL";
 
         let livePackage = {
             badge: "Confirmed November Departure",
@@ -964,6 +1008,11 @@
             );
             document.getElementById('pkgWhatsapp').href = "https://wa.me/919866618803?text=" + message;
             document.getElementById('packageModal').classList.remove('hidden');
+
+            trackEvent('package_modal_opened', {
+                package_name: livePackage.title,
+                departure: livePackage.departure
+            });
         }
 
         function closeModal() {
@@ -982,6 +1031,7 @@
             win.style.display = isFlex ? "none" : "flex";
             if (!isFlex) {
                 document.getElementById("chat-input").focus();
+                trackEvent('chatbot_opened', { session_id: chatSessionId || 'new' });
             }
         }
 
@@ -999,6 +1049,11 @@
             input.value = "";
             appendMessage(message, "user");
             showTypingIndicator();
+
+            trackEvent('chatbot_message_sent', {
+                message_length: message.length,
+                session_id: chatSessionId || 'new'
+            });
 
             try {
                 const response = await fetch(API_GATEWAY_URL, {
